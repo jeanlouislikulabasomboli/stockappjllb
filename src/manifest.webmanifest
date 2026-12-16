@@ -1,0 +1,17 @@
+{
+  "name": "StockLine — Mouvements & Rapports",
+  "short_name": "StockLine",
+  "description": "Gestion de stock par transferts (entrée / sortie), photos horodatées, rapports et partage.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e1a14",
+  "theme_color": "#12905f",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
