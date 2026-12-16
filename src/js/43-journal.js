@@ -82,7 +82,7 @@ const ViewJournal = {
           '<div class="kpi"><div class="lbl">' + esc(L('Entrées', 'In')) + '</div><div class="v" style="color:var(--in)">' + esc(fmtNum(qIn)) + '</div></div>' +
           '<div class="kpi"><div class="lbl">' + esc(L('Sorties', 'Out')) + '</div><div class="v" style="color:var(--out)">' + esc(fmtNum(qOut)) + '</div></div>' +
         '</div>' +
-        '<div class="tiny faint mt6">' + esc(Period.label(f.period, LANG)) + '</div>' +
+        '<div class="tiny faint mt6">' + esc(rng.label) + '</div>' +
       '</div>' +
 
       '<div class="card" id="j-list">' +
