@@ -70,28 +70,23 @@ const PeriodUI = {
     }
     return h;
   },
-  /** Utilise la délégation d'événements : root peut être réutilisé après re-rendu. */
-  bind(root, cfg, onChange, pfx) {
-    const p = pfx || 'pp';
-    root.addEventListener('change', (e) => {
-      const el = e.target.closest ? e.target.closest('[data-p]') : null;
-      if (!el || (el.dataset.pfx || 'pp') !== p) return;
-      const k = el.dataset.p, v = el.value;
-      if (k === 'type') cfg.type = v;
-      else if (k === 'y') cfg.y = +v;
-      else if (k === 'm') { cfg.m = +v; cfg.d = 1; }
-      else if (k === 'd') cfg.d = +v;
-      else if (k === 'w') cfg.w = v;
-      else if (k === 'fy') { cfg.from = cfg.from || {}; cfg.from.y = +v; }
-      else if (k === 'fm') { cfg.from = cfg.from || {}; cfg.from.m = +v; cfg.from.d = 1; }
-      else if (k === 'fd') { cfg.from = cfg.from || {}; cfg.from.d = +v; }
-      else if (k === 'ty') { cfg.to = cfg.to || {}; cfg.to.y = +v; }
-      else if (k === 'tm') { cfg.to = cfg.to || {}; cfg.to.m = +v; cfg.to.d = 1; }
-      else if (k === 'td') { cfg.to = cfg.to || {}; cfg.to.d = +v; }
-      const n = this.norm(cfg);
-      Object.assign(cfg, n);
-      if (typeof onChange === 'function') onChange(cfg);
-    });
+  /** Applique la valeur d'un <select> de période à cfg (muté sur place). Retourne true si c'était un contrôle de période. */
+  apply(el, cfg) {
+    if (!el || !el.dataset || !el.dataset.p) return false;
+    const k = el.dataset.p, v = el.value;
+    if (k === 'type') cfg.type = v;
+    else if (k === 'y') { cfg.y = +v; cfg.d = 1; }
+    else if (k === 'm') { cfg.m = +v; cfg.d = 1; }
+    else if (k === 'd') cfg.d = +v;
+    else if (k === 'w') cfg.w = v;
+    else if (k === 'fy') { cfg.from = cfg.from || {}; cfg.from.y = +v; }
+    else if (k === 'fm') { cfg.from = cfg.from || {}; cfg.from.m = +v; cfg.from.d = 1; }
+    else if (k === 'fd') { cfg.from = cfg.from || {}; cfg.from.d = +v; }
+    else if (k === 'ty') { cfg.to = cfg.to || {}; cfg.to.y = +v; }
+    else if (k === 'tm') { cfg.to = cfg.to || {}; cfg.to.m = +v; cfg.to.d = 1; }
+    else if (k === 'td') { cfg.to = cfg.to || {}; cfg.to.d = +v; }
+    Object.assign(cfg, this.norm(cfg));
+    return true;
   },
 };
 
