@@ -148,6 +148,9 @@ const Studio = {
     document.body.appendChild(root);
     this._st = st;
     this._root = root;
+    this._onText = typeof o.onText === 'function' ? o.onText : null;
+    this._onUse = typeof o.onUse === 'function' ? o.onUse : null;
+    this._opts = o;
 
     const cleanup = () => {
       if (st.stream) { st.stream.getTracks().forEach((t) => t.stop()); st.stream = null; }

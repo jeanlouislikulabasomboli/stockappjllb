@@ -11,6 +11,28 @@ function toLocalInput(ts) {
 function fmtQty(q) { return String(round3(q)); }
 
 const ViewMove = {
+  /** Démarre un mouvement : start('in'|'out') ou start(null, id) pour modifier. */
+  start(kind, id) {
+    const db = State.db;
+    if (id) {
+      const src = (db.movements || []).find((m) => m.id === id);
+      if (src) {
+        State.mv = JSON.parse(JSON.stringify(src));
+        go('move');
+        return;
+      }
+    }
+    const self = (db.entities || []).find((e) => e.self);
+    const me = State.prefs.defaultEntityId || (self ? self.id : '');
+    const k = kind === 'in' ? 'in' : 'out';
+    State.mv = {
+      id: null, kind: k, from: '', to: '', ts: Date.now(),
+      lines: [], photos: [], note: '', carrier: '',
+    };
+    if (k === 'in') State.mv.to = me; else State.mv.from = me;
+    go('move');
+  },
+
   render() {
     const db = State.db, mv = State.mv, v = $('#view');
     if (!mv) { State.route = 'home'; return render(); }
