@@ -1,0 +1,16 @@
+{
+  "name": "stockline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StockLine - SPA/PWA de gestion de stock par transferts (entree / sortie), photos horodatees, rapports PDF et integrations Telegram / WhatsApp / Email.",
+  "main": "server.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "node server.js",
+    "dev": "node scripts/build.js && node server.js",
+    "check": "node scripts/build.js && node scripts/smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
